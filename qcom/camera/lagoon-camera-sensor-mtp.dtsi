@@ -103,8 +103,13 @@
 		cell-index = <0>;
 		reg = <0x0>;
 		compatible = "qcom,ois";
+		interrupt-parent = <&tlmm>;
+		interrupts = <24 0x1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&vsync_default>;
 		cci-device = <0>;
 		cci-master = <0>;
+		interrupt-gpios = <&tlmm 24 0x1>;
 		cam_vaf-supply = <&L7P>;
 		regulator-names = "cam_vaf";
 		rgltr-cntrl-support;

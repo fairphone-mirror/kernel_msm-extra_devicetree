@@ -7,8 +7,17 @@
     #include "qg-batterydata-fp4-veken-4360mah.dtsi"
 };
 
-
-
+&thermal_zones {
+	quiet-therm-usr {
+		trips {
+			active-config0 {
+				temperature = <43000>;
+				hysteresis = <7000>;
+				type = "passive";
+			};
+		};
+	};
+};
 
 &pm7250b_charger {
     status = "ok";

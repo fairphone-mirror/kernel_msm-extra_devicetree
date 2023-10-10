@@ -1492,6 +1492,22 @@
 			};
 		};
 
+		vsync_default {
+			vsync_default: vsync_default {
+				mux {
+					pins = "gpio24";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio24";
+					drive-strength = <2>;
+					bias-disable;
+					input-enable;
+				};
+			};
+		};
+
 		stmvl53l1_active {
 			stmvl53l1_active: stmvl53l1_active {
 				mux {
