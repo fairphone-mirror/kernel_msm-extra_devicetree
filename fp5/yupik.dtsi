@@ -2820,6 +2820,7 @@
 		qcom,cmd_db_name = "smpb7";
 		cnss-daemon-support;
 		dma-coherent;
+		tsens = "quiet-therm-usr";
 		qcom,fw-prefix;
 		vdd-cx-mx-supply = <&S7B>;
 		qcom,vdd-cx-mx-config = <824000 1120000 0 0 1>;
