@@ -438,20 +438,6 @@
 		clock-cntl-level = "turbo";
 		clock-rates = <24000000>;
 	};
-};
-
-&cam_cci1 {
-	actuator_triple_uw: qcom,actuator2 {
-		cell-index = <6>;
-		compatible = "qcom,actuator";
-		cci-master = <0>;
-		cam_vaf-supply = <&L7I>;
-		regulator-names = "cam_vaf";
-		rgltr-cntrl-support;
-		rgltr-min-voltage = <2960000>;
-		rgltr-max-voltage = <3000000>;
-		rgltr-load-current = <103000>;
-	};
 
 	/* Rear-aux (T) */
 	qcom,cam-sensor3 {

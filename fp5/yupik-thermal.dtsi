@@ -846,8 +846,8 @@
 			mdmss0_trip1: mdmss0-trip1 {
 				// temperature = <105000>;
 				// hysteresis = <15000>;
-				temperature = <62000>;
-				hysteresis = <55000>;
+				temperature = <80000>;
+				hysteresis = <50000>;
 				type = "passive";
 			};
 
@@ -859,9 +859,36 @@
 		};
 
 		cooling-maps {
-			mdmss0_cdev0 {
+			mdmss0_modem_cdev0 {
 				trip = <&mdmss0_trip0>;
 				cooling-device = <&modem_tj 1 1>;
+			};
+
+			mdmss0_pa_cdev0 {
+				trip = <&mdmss0_trip0>;
+				cooling-device = <&modem_pa 1 1>;
+			};
+
+			mdmss0_pa_fr1_cdev0 {
+				trip = <&mdmss0_trip0>;
+				cooling-device = <&modem_pa_fr1 1 1>;
+			};
+
+			mdmss0_mmw0_cdev0 {
+				trip = <&mdmss0_trip0>;
+				cooling-device = <&modem_mmw0 1 1>;
+			};
+			mdmss0_mmw1_cdev0 {
+				trip = <&mdmss0_trip0>;
+				cooling-device = <&modem_mmw1 1 1>;
+			};
+			mdmss0_mmw2_cdev0 {
+				trip = <&mdmss0_trip0>;
+				cooling-device = <&modem_mmw2 1 1>;
+			};
+			mdmss0_mmw3_cdev0 {
+				trip = <&mdmss0_trip0>;
+				cooling-device = <&modem_mmw3 1 1>;
 			};
 
 			mdmss0_cdev1 {

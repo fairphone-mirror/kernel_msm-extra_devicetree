@@ -126,6 +126,19 @@ npi_down{
         };
     };
 }; 
+
+/*INFO:[BEGIN] by T2M mingwu.zhang for FP5-3061 remarks:UFS memory thermal sensor implement.*/
+&pm7250b_gpios{
+	mem_adc {
+		mem_adc_pin_default: mem_adc_pin_default {
+			pins = "gpio12";
+			function = "normal";
+			bias-high-impedance;
+		};
+	};
+};
+/*Add by T2M-mingwu.zhang [End]*/
+
 &spmi_debug_bus {
 	qcom,pm8350b-debug@3 {
 		status = "disabled";
@@ -249,6 +262,10 @@ npi_down{
 
 &pm7250b_vadc {
 	interrupts = <0x8 0x31 0x0 IRQ_TYPE_EDGE_RISING>;
+/*INFO:[BEGIN] by T2M mingwu.zhang for FP5-3061 remarks:UFS memory thermal sensor implement.*/	
+	pinctrl-names = "default";
+	pinctrl-0 = <&mem_adc_pin_default>;
+/*Add by T2M-mingwu.zhang [End]*/
 
 	smb1390_therm@e {
 		qcom,scale-fn-type = <ADC_SCALE_HW_CALIB_PM5_SMB1398_TEMP>;
@@ -269,12 +286,25 @@ npi_down{
 		qcom,hw-settle-time = <200>;
 		qcom,pre-scaling = <1 1>;
 	};
+
+/*INFO:[BEGIN] by T2M mingwu.zhang for FP5-3061 remarks:UFS memory thermal sensor implement.*/
+	mem_therm@53 {
+		reg = <ADC5_GPIO2_100K_PU>;
+		label = "mem_therm";
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+		qcom,pre-scaling = <1 1>;
+	};
+/*Add by T2M-mingwu.zhang [End]*/
 };
 
 &pm7250b_adc_tm {
 	interrupts = <0x8 0x35 0x0 IRQ_TYPE_EDGE_RISING>;
 	io-channels = <&pm7250b_vadc ADC5_AMUX_THM1_100K_PU>,
-			<&pm7250b_vadc ADC5_AMUX_THM3_100K_PU>;
+			<&pm7250b_vadc ADC5_AMUX_THM3_100K_PU>,
+/*INFO:[BEGIN] by T2M mingwu.zhang for FP5-3061 remarks:UFS memory thermal sensor implement.*/			
+			<&pm7250b_vadc ADC5_GPIO2_100K_PU>;
+/*Add by T2M-mingwu.zhang [End]*/			
 
 	/* Channel nodes */
 	charger_skin_therm {
@@ -288,6 +318,14 @@ npi_down{
 		qcom,ratiometric;
 		qcom,hw-settle-time = <200>;
 	};
+
+/*INFO:[BEGIN] by T2M mingwu.zhang for FP5-3061 remarks:UFS memory thermal sensor implement.*/
+	mem_therm {
+		reg = <ADC5_GPIO2_100K_PU>;
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+	};
+/*Add by T2M-mingwu.zhang [End]*/		
 };
 
 &thermal_zones {
@@ -320,6 +358,16 @@ npi_down{
 			};
 		};
 	};
+
+/*INFO:[BEGIN] by T2M mingwu.zhang for FP5-3061 remarks:UFS memory thermal sensor implement.*/
+	mem-therm-usr {
+		polling-delay-passive = <0>;
+		polling-delay = <0>;
+		thermal-governor = "user_space";
+		thermal-sensors = <&pm7250b_adc_tm ADC5_GPIO2_100K_PU>;
+		wake-capable-sensor;
+	};
+/*Add by T2M-mingwu.zhang [End]*/	
 };
 
 &pm7250b_tz {
