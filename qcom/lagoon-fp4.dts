@@ -1,0 +1,11 @@
+/dts-v1/;
+
+#include "lagoon.dtsi"
+#include "lagoon-fp4.dtsi"
+
+/ {
+	model = "Fairphone 4";
+	compatible = "fairphone,fp4", "qcom,lagoon";
+	qcom,msm-id = <459 0x10000>;
+	qcom,board-id = <8 32>;
+};
