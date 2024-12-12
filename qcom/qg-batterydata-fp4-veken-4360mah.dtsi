@@ -24,7 +24,7 @@ qcom,fp4_veken_4500mAh {
 	qcom,qg-batt-profile-ver = <100>;
 
 /*zxzadd if change below value  need change the value temperature define in driver
-smblib_get_prop_batt_health 
+smblib_get_prop_batt_health
 #define JEITA_HARD_COLD_TEMP (0)
 #define JEITA_SOFT_COLD_TEMP (100)
 #define JEITA_SOFT_HOT_TEMP (450)
