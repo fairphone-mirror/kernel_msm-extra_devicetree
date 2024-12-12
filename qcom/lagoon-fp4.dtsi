@@ -1,4 +1,5 @@
 #include "lagoon-mtp.dtsi"
+#include "camera/lagoon-camera-sensor-fp4.dtsi"
 #include "dsi-panel-hx83112a-auo-1080p-video.dtsi"
 #include "pxlw/pxlw-iris6.dtsi"
 
