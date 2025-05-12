@@ -412,6 +412,5 @@
 			qcom,default-topology-index = <0>;
 			qcom,mdss-dsi-panel-clockrate= <672000000>;
 		};
-
 	};
 };
